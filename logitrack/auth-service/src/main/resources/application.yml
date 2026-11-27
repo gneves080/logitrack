@@ -1,0 +1,25 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: auth-service
+
+jwt:
+  secret: ${JWT_SECRET:logitrack-dev-secret-key-change-me-in-production-0123456789}
+  expiration-seconds: 3600
+
+user-service:
+  url: ${USER_SERVICE_URL:http://localhost:8082}
+
+internal:
+  api-key: ${INTERNAL_API_KEY:logitrack-internal-key-dev}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always

@@ -1,0 +1,34 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: tracking-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      group-id: tracking-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+aws:
+  endpoint: ${AWS_ENDPOINT:http://localhost:4566}
+  region: us-east-1
+  access-key: test
+  secret-key: test
+
+tracking:
+  table: tracking_events
+
+jwt:
+  secret: ${JWT_SECRET:logitrack-dev-secret-key-change-me-in-production-0123456789}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
